@@ -40,7 +40,8 @@ if (n2n\core\N2N::isHttpContextAvailable()) {
 			
 			$response = n2n\core\N2N::getN2nContext()->lookup(n2n\web\http\Response::class);
 			$response->setHttpCacheControl(new n2n\web\http\HttpCacheControl(new \DateInterval('P1D')));
-			$response->send(new n2n\web\http\payload\impl\FilePayload(n2n\io\managed\impl\FileFactory::createFromFs($path)));
+			$response->send((new n2n\web\http\payload\impl\FilePayload(n2n\io\managed\impl\FileFactory::createFromFs($path)))
+					->setNoSniffDisabled(true));
 			$response->flush();
 			return;
 		}
